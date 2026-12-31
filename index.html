@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UI UX Pro Max 技能展示站</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans TC",sans-serif;background:#0f1115;color:#e8eaf0;line-height:1.6}
+a{color:#8ab4ff}.wrap{max-width:1240px;margin:auto;padding:20px}
+.banner{background:#fff3cd;color:#664d03;border:2px solid #ffda6a;padding:14px 18px;border-radius:12px;font-weight:700}
+h1{font-size:42px;margin:18px 0 4px}h2{margin-top:38px;border-bottom:2px solid #2a2f3a;padding-bottom:8px}h3{margin:18px 0 8px}
+.sub{color:#aab2c5}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:#171b23;border:1px solid #2a2f3a;border-radius:14px;padding:16px}
+.num{font-size:30px;font-weight:800;color:#c4b5fd}label{display:block;font-size:13px;color:#aab2c5;margin:10px 0 4px}
+select,input,textarea{width:100%;padding:10px;border-radius:9px;border:1px solid #394050;background:#0f1115;color:#fff}
+button{padding:10px 16px;border:0;border-radius:9px;background:#7c3aed;color:#fff;cursor:pointer;font-weight:700;margin:6px 6px 6px 0}
+button.alt{background:#263043}pre{background:#080a0e;border:1px solid #2a2f3a;border-radius:12px;padding:14px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+table{width:100%;border-collapse:collapse}td,th{border:1px solid #2a2f3a;padding:8px;text-align:left;vertical-align:top}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:700}.done{background:#14532d}.subset{background:#713f12}.mock{background:#1e3a5f}.blocked{background:#5b2121}
+.layout{display:grid;grid-template-columns:340px 1fr;gap:18px}@media(max-width:860px){.layout{grid-template-columns:1fr}}
+/* preview */
+#preview{border-radius:18px;overflow:hidden;border:1px solid #394050;transition:.3s}
+#pvNav{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;font-weight:800}
+#pvHero{padding:44px 28px;text-align:center}#pvHero h2{border:0;font-size:38px;margin:0 0 10px;line-height:1.2}
+.pvBtn{display:inline-block;padding:12px 24px;border-radius:99px;font-weight:800;cursor:pointer;border:0}
+.pvCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:20px}
+.pvCard{padding:16px}.pvBars{display:flex;align-items:flex-end;gap:8px;height:110px;padding:16px 22px}
+.bar{flex:1;border-radius:6px 6px 0 0;min-height:8px}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}.sw{width:64px;text-align:center;font-size:11px}.sw i{display:block;height:40px;border-radius:9px;border:1px solid #444}
+.chk{display:block;padding:6px 0}.chk input{width:auto;margin-right:8px}
+.pill{display:inline-block;background:#263043;border-radius:99px;padding:3px 11px;margin:3px;font-size:13px}
+</style></head><body><div class="wrap">
+<div class="banner">⚠️ 誠實標示：這是依原版公開 README 重現的「展示站」，不是原版軟體、不是官方網站，也不含原版完整資料庫（80 風格／194 配色／74 字體配對等僅取子集示範）。原專案：<a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener">nextlevelbuilder/ui-ux-pro-max-skill</a>（任務給定 175,567 星）。本站不執行原版、不連網搜尋，所有操作都在你的瀏覽器本地運算。</div>
+
+<h1>UI UX Pro Max</h1>
+<p class="sub">給 AI 程式助理的設計智慧技能：輸入一句產品需求，推理引擎同時搜尋產品類型、風格、配色、落地頁版型與字體配對，組出一套完整設計系統（版型＋風格＋顏色＋字體＋效果＋反模式＋交付前檢查清單）。</p>
+<div class="grid">
+<div class="card"><div class="num">194</div>產業推理規則／產品類型與配色（1:1）</div>
+<div class="card"><div class="num">80</div>可搜尋 UI 風格（51 個 active、29 supplemental、9 deprecated）</div>
+<div class="card"><div class="num">74</div>字體配對（Google Fonts）</div>
+<div class="card"><div class="num">141</div>UX 準則（含無障礙、反模式）</div>
+<div class="card"><div class="num">34 / 25</div>落地頁版型／圖表類型</div>
+<div class="card"><div class="num">22+</div>技術棧指引（React、Vue、Flutter、SwiftUI…）</div>
+</div>
+
+<h2>🎨 核心真操作：設計系統組裝器（即時預覽）</h2>
+<p class="sub">選產業會自動套用推薦（模擬原版推理引擎的產業規則子集）；之後可自由換風格／配色／字體／版型，右邊預覽即時重組。密度、動態、變化度滑桿對應原版 <code>--density / --motion / --variance</code> 參數概念。</p>
+<div class="layout">
+<div class="card">
+<label>專案名稱</label><input id="proj" value="Serenity Spa">
+<label>產業／產品類型（194 類子集，選了自動推薦）</label><select id="industry"></select>
+<label>UI 風格（80 個子集）</label><select id="style"></select>
+<label>配色（194 組子集）</label><select id="palette"></select>
+<label>字體配對（74 組子集）</label><select id="font"></select>
+<label>落地頁版型（34 種子集）</label><select id="pattern"></select>
+<label>密度 density：<span id="densityV">5</span></label><input type="range" id="density" min="1" max="10" value="5">
+<label>動態 motion：<span id="motionV">5</span></label><input type="range" id="motion" min="1" max="10" value="5">
+<label>變化度 variance：<span id="varianceV">5</span></label><input type="range" id="variance" min="1" max="10" value="5">
+<button id="randomBtn">🎲 隨機組一套</button>
+<button class="alt" id="copyCss">複製 CSS tokens</button>
+<button class="alt" id="copyJson">複製 JSON tokens</button>
+<button class="alt" id="copyMd">複製 MASTER.md</button>
+<button class="alt" id="dlMd">下載 MASTER.md</button>
+<p id="msg" class="sub"></p>
+</div>
+<div>
+<div id="preview"></div>
+<div class="card" style="margin-top:14px"><h3 style="margin-top:0">產出的設計系統（對應原版 ASCII／Markdown 輸出欄位）</h3><pre id="dsOut"></pre>
+<h3>配色與對比檢查（WCAG，真的算）</h3><div class="swatches" id="swatches"></div><p id="contrast"></p></div>
+</div></div>
+
+<h2>🔎 技能目錄搜尋</h2>
+<p class="sub">原版用 Python 標準函式庫 BM25 搜尋 CSV 資料庫（<code>scripts/search.py --domain …</code>，不裝套件、不連網）。本站以本地關鍵字搜尋重現子集目錄：風格、配色、字體、UX 準則、圖表、技術棧。</p>
+<input id="catQ" placeholder="輸入關鍵字，例如 glass、serif、dashboard、對比、react、表單…">
+<div id="catResults" style="margin-top:12px"></div>
+
+<h2>✅ 交付前檢查清單（原版 pre-delivery checklist，可勾選計分）</h2>
+<div class="card" id="checklist"></div><p id="checkScore" class="sub"></p>
+
+<h2>⬇️ 安裝指令組裝器</h2>
+<div class="card">
+<label>安裝方式</label><select id="instMethod">
+<option value="cli">CLI（原版推薦）npm + uipro init</option>
+<option value="market">Claude Marketplace（Claude Code 兩指令）</option>
+<option value="gh">GitHub CLI（gh skill install）</option>
+<option value="npx">npx skills add</option></select>
+<label>AI 助理平台</label><select id="instAi"></select>
+<label><input type="checkbox" id="instGlobal" style="width:auto"> 全域安裝 --global（所有專案可用）</label>
+<label><input type="checkbox" id="instDry" style="width:auto"> --dry-run 先預覽不寫檔</label>
+<pre id="instOut"></pre>
+<button id="copyInst">複製安裝指令</button>
+<p class="sub">前置需求：Python 3.x（搜尋腳本只用標準函式庫）。原版提醒：AI agent 不應自行在你機器上安裝軟體，應先問你。舊的 <code>uipro-cli</code> 已過時勿用，npm 套件名是 <code>ui-ux-pro-max-cli</code>，指令仍是 <code>uipro</code>。</p>
+</div>
+
+<h2>⌨️ search.py 指令組裝器（進階）</h2>
+<div class="card">
+<label>查詢詞</label><input id="sq" value="beauty spa wellness">
+<label>模式</label><select id="smode">
+<option value="ds">--design-system 產生設計系統</option>
+<option value="dsmd">--design-system -f markdown</option>
+<option value="tokens-css">--design-system --tokens css</option>
+<option value="tokens-dtcg">--design-system --tokens dtcg（W3C tokens JSON）</option>
+<option value="persist">--design-system --persist（寫 MASTER.md）</option>
+<option value="persist-preview">--persist --preview（加 preview.html）</option>
+<option value="domain-style">--domain style</option><option value="domain-typography">--domain typography</option>
+<option value="domain-chart">--domain chart</option><option value="domain-ux">--domain ux</option>
+<option value="domain-icons">--domain icons</option><option value="domain-product">--domain product</option>
+<option value="stack">--stack（技術棧指引）</option></select>
+<label>技術棧（stack 模式用）</label><select id="sstack"></select>
+<label>RTL 過濾（僅 style／product domain）</label><select id="srtl"><option value="">不用</option><option value=" --rtl=full">--rtl=full 完全鏡像安全</option><option value=" --rtl=partial">--rtl=partial</option><option value=" --rtl">--rtl 全部並標記等級</option></select>
+<pre id="sOut"></pre><button id="copySearch">複製指令</button>
+<p class="sub">注意（原版規則）：<code>--rtl</code> 必須搭配 <code>--domain style|product</code>，與 <code>--design-system</code>／<code>--stack</code> 併用會被拒絕；本站組裝器會自動擋下錯誤組合。持久化結構：<code>design-system/&lt;專案&gt;/MASTER.md</code>＋<code>pages/&lt;頁面&gt;.md</code> 覆寫（頁面規則優先於 Master）＋選配 <code>preview.html</code>／<code>tokens.json</code>／<code>tokens.css</code>。</p>
+</div>
+
+<h2>🧭 使用方式（原版）</h2>
+<div class="grid">
+<div class="card"><h3>Skill Mode（自動啟用）</h3><p>Claude Code、Cursor、Windsurf、Codex、Gemini CLI、Copilot 等 20+ 助理：直接自然對話即可，例如「Build a landing page for my SaaS product」「Create a dashboard for healthcare analytics」「Build a fintech banking app with dark theme」。</p></div>
+<div class="card"><h3>Workflow Mode（斜線指令）</h3><p>Kiro、Roo Code、KiloCode：<code>/ui-ux-pro-max Build a landing page…</code>。Trae 需先切 SOLO 模式。</p></div>
+<div class="card"><h3>幫既有 App 換主題</h3><p>先盤點框架版本、路由、元件與既有 theme tokens，保留結構與商業邏輯，逐元件把寫死顏色換成語意 token，最後驗對比、鍵盤焦點、響應式與深淺模式。</p></div>
+<div class="card"><h3>基本版 vs Premium</h3><p>本 repo 為開源基本版（核心設計智慧＋BM25＋跨平台）。Premium 另含品牌識別、Logo、CIP、簡報、AI 圖像資產與企業級 token 架構（本站不重現，見覆蓋清單）。</p></div>
+</div>
+
+<h2>📋 覆蓋清單（對照原版 README）</h2>
+<table id="coverage"><tr><th>#</th><th>原版功能</th><th>本站狀態</th><th>說明</th></tr></table>
+<p class="sub">來源：原版 README（raw.githubusercontent.com/nextlevelbuilder/ui-ux-pro-max-skill/main/README.md，2026-12-31 查閱）。星數依任務給定，未即時驗證。</p>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const STYLES=[
+{name:"Soft UI Evolution",kw:"soft shadows calming premium organic 柔和 療癒",radius:22,shadow:"0 10px 30px rgba(0,0,0,.12)",border:"none",dark:false,note:"柔和陰影、細膩深度、平靜高級感",avoid:"亮霓虹、粗暴動畫、AI 紫粉漸層"},
+{name:"Glassmorphism",kw:"glass blur translucent 玻璃 毛玻璃",radius:18,shadow:"0 8px 32px rgba(0,0,0,.18)",border:"1px solid rgba(255,255,255,.45)",glass:true,dark:false,note:"半透明毛玻璃、景深層次",avoid:"低對比文字壓在複雜背景上"},
+{name:"Minimalism & Swiss Style",kw:"minimal swiss grid clean 簡約 瑞士 網格",radius:4,shadow:"none",border:"1px solid rgba(0,0,0,.14)",dark:false,note:"網格秩序、大量留白、克制用色",avoid:"裝飾性漸層與多餘陰影"},
+{name:"Brutalism",kw:"brutal raw bold 粗獷 大膽",radius:0,shadow:"6px 6px 0 #000",border:"3px solid #000",dark:false,note:"粗邊框、硬陰影、原始排版張力",avoid:"柔和圓角與低對比配色"},
+{name:"Neumorphism",kw:"neumorph soft extruded 擬物 柔凸",radius:20,shadow:"8px 8px 16px rgba(0,0,0,.14),-8px -8px 16px rgba(255,255,255,.7)",border:"none",dark:false,note:"同色浮雕、柔和光影",avoid:"無障礙對比不足的淺色文字"},
+{name:"Bento Grid",kw:"bento grid cards 便當 格子 卡片",radius:20,shadow:"0 4px 18px rgba(0,0,0,.08)",border:"1px solid rgba(0,0,0,.06)",dark:false,note:"大小不一的卡片拼貼資訊",avoid:"卡片過密、層級不清"},
+{name:"Dark Mode (OLED)",kw:"dark oled night 深色 夜間",radius:16,shadow:"0 10px 30px rgba(0,0,0,.5)",border:"1px solid rgba(255,255,255,.12)",dark:true,note:"深底高對比、省電護眼",avoid:"純黑底配低對比灰字"},
+{name:"Claymorphism",kw:"clay 3d playful 黏土 可愛",radius:28,shadow:"inset -6px -6px 12px rgba(0,0,0,.12),8px 12px 24px rgba(0,0,0,.15)",border:"none",dark:false,note:"黏土感圓潤 3D、活潑",avoid:"嚴肅金融場景濫用"},
+{name:"AI-Native UI",kw:"ai chat agent copilot 人工智慧 對話",radius:16,shadow:"0 6px 24px rgba(99,102,241,.25)",border:"1px solid rgba(99,102,241,.35)",dark:true,note:"對話優先、串流回應、建議 chips",avoid:"把 AI 功能藏進深層選單"},
+{name:"Fluent 2 (Microsoft)",kw:"fluent microsoft windows 微軟",radius:8,shadow:"0 2px 8px rgba(0,0,0,.12)",border:"1px solid rgba(0,0,0,.1)",dark:false,note:"官方平台設計系統（active）",avoid:"混用其他平台慣例"},
+{name:"Material 3 Expressive",kw:"material google android 谷歌 安卓",radius:24,shadow:"0 4px 14px rgba(0,0,0,.14)",border:"none",dark:false,note:"行動裝置 Material 變體",avoid:"桌面版硬套行動慣例"},
+{name:"Apple Native / Liquid Glass",kw:"apple ios liquid glass 蘋果",radius:22,shadow:"0 10px 34px rgba(0,0,0,.16)",border:"1px solid rgba(255,255,255,.5)",glass:true,dark:false,note:"Apple 平台材質（scoped）",avoid:"在非 Apple 平台宣稱原生"},
+{name:"Retro / Vintage",kw:"retro vintage nostalgic 復古 懷舊",radius:6,shadow:"4px 4px 0 rgba(0,0,0,.35)",border:"2px solid rgba(0,0,0,.55)",dark:false,note:"復古字體與印刷感",avoid:"可讀性被裝飾犧牲"},
+{name:"Cyberpunk / Neon",kw:"cyberpunk neon futuristic 賽博 霓虹 未來",radius:4,shadow:"0 0 18px rgba(0,255,255,.45)",border:"1px solid rgba(0,255,255,.6)",dark:true,note:"霓虹光暈、科技未來感",avoid:"銀行／醫療等信任場景"},
+{name:"Editorial / Magazine",kw:"editorial magazine serif 雜誌 編輯 排版",radius:2,shadow:"none",border:"1px solid rgba(0,0,0,.2)",dark:false,note:"大標題、欄線、編輯排版",avoid:"內文行長過長難讀"},
+{name:"Dashboard / Data-Dense",kw:"dashboard analytics data 儀表板 數據",radius:10,shadow:"0 2px 10px rgba(0,0,0,.1)",border:"1px solid rgba(0,0,0,.1)",dark:false,note:"高密度資訊、圖表優先",avoid:"裝飾壓過數據本身"}];
+const PALETTES=[
+{name:"Serenity Spa（原版範例）",primary:"#E8B4B8",secondary:"#A8D5BA",cta:"#D4AF37",bg:"#FFF5F5",text:"#2D3436",note:"柔粉＋鼠尾草綠＋金，奢華平靜"},
+{name:"Fintech Trust",primary:"#2563EB",secondary:"#0EA5E9",cta:"#16A34A",bg:"#F8FAFC",text:"#0F172A",note:"藍色信任感，金融科技"},
+{name:"Banking Navy",primary:"#0B2A4A",secondary:"#C9A227",cta:"#0B2A4A",bg:"#FFFFFF",text:"#1A202C",note:"深藍＋金，銀行穩重（避免 AI 紫粉漸層）"},
+{name:"Healthcare Calm",primary:"#0E7490",secondary:"#5EEAD4",cta:"#0891B2",bg:"#F0FDFA",text:"#134E4A",note:"青綠醫療平靜"},
+{name:"E-commerce Energy",primary:"#F97316",secondary:"#FACC15",cta:"#DC2626",bg:"#FFF7ED",text:"#431407",note:"橘紅促購活力"},
+{name:"Luxury Noir",primary:"#111111",secondary:"#C9A227",cta:"#C9A227",bg:"#FAF7F0",text:"#111111",note:"黑金奢華"},
+{name:"SaaS Indigo Dark",primary:"#6366F1",secondary:"#22D3EE",cta:"#818CF8",bg:"#0B1020",text:"#E5E7EB",note:"深色 SaaS 科技"},
+{name:"Nature Organic",primary:"#4D7C0F",secondary:"#A3E635",cta:"#65A30D",bg:"#F7FEE7",text:"#1A2E05",note:"自然有機綠"},
+{name:"Restaurant Warm",primary:"#9A3412",secondary:"#F59E0B",cta:"#B91C1C",bg:"#FFF8F0",text:"#3B2314",note:"暖棕食慾感"},
+{name:"Gaming Neon",primary:"#00F5D4",secondary:"#F15BB5",cta:"#FEE440",bg:"#0A0A12",text:"#F1FA8C",note:"電競霓虹深底"},
+{name:"Education Friendly",primary:"#7C3AED",secondary:"#38BDF8",cta:"#F59E0B",bg:"#F5F3FF",text:"#2E1065",note:"教育友善活潑"},
+{name:"Minimal Mono",primary:"#111827",secondary:"#6B7280",cta:"#111827",bg:"#FFFFFF",text:"#111827",note:"黑白灰極簡"}];
+const FONTS=[
+{name:"Cormorant Garamond / Montserrat",head:"'Cormorant Garamond',Georgia,serif",body:"Montserrat,system-ui,sans-serif",mood:"優雅、平靜、精緻（原版 Spa 範例）"},
+{name:"Playfair Display / Inter",head:"'Playfair Display',Georgia,serif",body:"Inter,system-ui,sans-serif",mood:"編輯感、奢華、現代內文"},
+{name:"Inter / Inter",head:"Inter,system-ui,sans-serif",body:"Inter,system-ui,sans-serif",mood:"SaaS 產品標準、安全清晰"},
+{name:"Space Grotesk / IBM Plex Sans",head:"'Space Grotesk',system-ui,sans-serif",body:"'IBM Plex Sans',system-ui,sans-serif",mood:"科技、開發者工具"},
+{name:"Noto Serif TC / Noto Sans TC",head:"'Noto Serif TC',serif",body:"'Noto Sans TC',sans-serif",mood:"繁中編輯、文化、出版"},
+{name:"Poppins / Nunito Sans",head:"Poppins,system-ui,sans-serif",body:"'Nunito Sans',system-ui,sans-serif",mood:"友善、教育、消費品牌"},
+{name:"Archivo Black / Archivo",head:"'Archivo Black',system-ui,sans-serif",body:"Archivo,system-ui,sans-serif",mood:"粗獷、大膽、海報感"},
+{name:"JetBrains Mono / Inter",head:"'JetBrains Mono',monospace",body:"Inter,system-ui,sans-serif",mood:"程式、終端、數據"},
+{name:"Fraunces / Work Sans",head:"Fraunces,Georgia,serif",body:"'Work Sans',system-ui,sans-serif",mood:"溫暖復古、餐飲生活"},
+{name:"Sora / Manrope",head:"Sora,system-ui,sans-serif",body:"Manrope,system-ui,sans-serif",mood:"現代新創、金融科技"}];
+const PATTERNS=[
+{name:"Hero-Centric + Social Proof",sections:["Hero","Services","Testimonials","Booking","Contact"],conv:"情緒驅動＋信任元素；CTA 首屏與見證後重複"},
+{name:"SaaS Product-Led",sections:["Hero","Logos","Features","Pricing","FAQ","CTA"],conv:"產品截圖優先、免費試用 CTA"},
+{name:"Dashboard Overview",sections:["KPI Cards","Chart","Table","Alerts"],conv:"數據密度、掃讀效率優先"},
+{name:"E-commerce Grid",sections:["Hero Banner","Categories","Product Grid","Reviews","Footer CTA"],conv:"商品網格＋促銷節奏"},
+{name:"Portfolio Showcase",sections:["Hero","Selected Works","About","Contact"],conv:"作品即證據、大圖優先"},
+{name:"Booking / Appointment",sections:["Hero","Services","Availability","Booking Form","Contact"],conv:"減少預約摩擦、時段可視化"},
+{name:"Fintech Trust-First",sections:["Hero","Security","Features","Rates","Support"],conv:"信任與安全訊號前置"},
+{name:"Content / Editorial",sections:["Masthead","Featured Story","Article Grid","Newsletter"],conv:"閱讀層級與訂閱轉換"}];
+const INDUSTRIES=[
+{name:"Beauty / Spa 美容水療",style:0,palette:0,font:0,pattern:0,hero:"放鬆身心，找回平衡",cta:"立即預約"},
+{name:"SaaS / B2B Service",style:8,palette:6,font:2,pattern:1,hero:"讓團隊工作流自動運轉",cta:"免費試用"},
+{name:"Fintech / Banking 金融",style:2,palette:2,font:9,pattern:6,hero:"安全、透明的數位銀行",cta:"開立帳戶"},
+{name:"Healthcare 醫療診所",style:2,palette:3,font:2,pattern:5,hero:"專業照護，安心就診",cta:"線上掛號"},
+{name:"E-commerce 電商",style:5,palette:4,font:5,pattern:3,hero:"本季精選，限時優惠",cta:"立即選購"},
+{name:"Luxury Brand 奢華品牌",style:14,palette:5,font:1,pattern:4,hero:"工藝與品味的極致",cta:"探索系列"},
+{name:"Restaurant 餐廳",style:2,palette:8,font:8,pattern:5,hero:"當季食材，職人手作",cta:"訂位"},
+{name:"Gaming 遊戲",style:13,palette:9,font:6,pattern:1,hero:"進入下一個世界",cta:"開始遊玩"},
+{name:"Education 教育",style:7,palette:10,font:5,pattern:1,hero:"學得會、用得上的課程",cta:"開始學習"},
+{name:"Developer Tool / IDE",style:8,palette:6,font:7,pattern:2,hero:"為開發者而生的工具鏈",cta:"查看文件"},
+{name:"Portfolio 作品集",style:14,palette:11,font:4,pattern:4,hero:"用作品說話",cta:"聯絡我"},
+{name:"Analytics Dashboard 數據儀表板",style:15,palette:1,font:2,pattern:2,hero:"營運數據，一眼掌握",cta:"查看報表"}];
+const UX=[
+["無障礙 Accessibility","CRITICAL","對比至少 4.5:1、alt text、鍵盤導航、aria-labels；不可移除 focus ring、圖示按鈕要有標籤"],
+["觸控與互動 Touch","CRITICAL","觸控目標夠大、間距足夠；快速互動可取消動畫但最終狀態與焦點必須正確"],
+["表單錯誤處理 Forms","HIGH","錯誤摘要、保留已輸入內容、修正後清除錯誤、未存變更警告、undo、對話框焦點管理"],
+["彈性文字 Resilient Text","HIGH","標題平衡換行只是漸進增強；長 URL／識別碼要能安全換行，不可裁切"],
+["Chips / Badges","HIGH","標籤集合要換行或用可操作的 +n 展開；徽章意義不可只靠顏色；互動 chip 要有原生語意與程式化狀態"],
+["動態與減少動態 Motion","MEDIUM","尊重 prefers-reduced-motion；動畫時長依平台、元件與使用者偏好"],
+["圖示 Icons","HIGH","不用 emoji 當圖示，用 SVG（Heroicons／Lucide）；裝飾圖示 aria-hidden，圖示按鈕給 accessible label"],
+["響應式 Responsive","HIGH","驗證 375 / 768 / 1024 / 1440px；文字、chips、badges 不裁切不斷行"],
+["IME 輸入法安全","MEDIUM","Enter 快捷鍵要避開中文組字中（composition）誤觸送出"],
+["地圖 Web Maps","MEDIUM","地圖歸屬標示、無障礙替代、choropleth 色階、popup 與 clustering 規則"],
+["深色模式對比 Dark Mode","HIGH","深色模式逐一驗證文字與 UI 對比，不沿用淺色假設"],
+["安全區 Safe Areas","MEDIUM","行動裝置瀏海與底部手勢區留白，固定 CTA 不被遮擋"]];
+const CHARTS=["Line 趨勢線圖","Bar 長條圖","Area 面積圖","Pie / Donut 圓餅","Scatter 散佈","Heatmap 熱力圖","Funnel 漏斗","Gauge 儀表","Radar 雷達","Treemap 樹狀圖","Sankey 桑基圖","Candlestick K 線"];
+const STACKS=["HTML + Tailwind","React","Next.js","shadcn/ui","Vue","Nuxt.js","Nuxt UI","Angular","Laravel","Svelte","Astro","Three.js","SwiftUI","Jetpack Compose","React Native","Flutter","JavaFX","WPF","WinUI 3","UWP","Avalonia","Uno Platform"];
+const AIS=["claude","cursor","windsurf","antigravity","copilot","kiro","codex","qoder","roocode","gemini","trae","opencode","continue","codebuddy","droid","kilocode","warp","augment","codewhale","zcode","kimi","minimax","amazonq","openclaw","autoclaw","universal","all"];
+function fill(id,arr,label){const s=$(id);arr.forEach((x,i)=>{const o=document.createElement("option");o.value=i;o.textContent=label(x);s.appendChild(o);});}
+fill("industry",INDUSTRIES,x=>x.name);fill("style",STYLES,x=>x.name);fill("palette",PALETTES,x=>x.name);
+fill("font",FONTS,x=>x.name);fill("pattern",PATTERNS,x=>x.name);
+AIS.forEach(a=>{const o=document.createElement("option");o.value=a;o.textContent=a;$("instAi").appendChild(o);});
+STACKS.forEach(a=>{const o=document.createElement("option");o.value=a.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");o.textContent=a;$("sstack").appendChild(o);});
+$("sstack").value="react";
+function lum(hex){const c=hex.replace("#","");const v=[0,2,4].map(i=>parseInt(c.substr(i,2),16)/255).map(x=>x<=0.03928?x/12.92:Math.pow((x+0.055)/1.055,2.4));return 0.2126*v[0]+0.7152*v[1]+0.0722*v[2];}
+function contrast(a,b){const l1=lum(a),l2=lum(b);return ((Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05));}
+function cur(){return{ind:INDUSTRIES[+$("industry").value],st:STYLES[+$("style").value],pal:PALETTES[+$("palette").value],fo:FONTS[+$("font").value],pa:PATTERNS[+$("pattern").value],proj:$("proj").value||"MyApp",density:+$("density").value,motion:+$("motion").value,variance:+$("variance").value};}
+function render(){
+ const{ind,st,pal,fo,pa,proj,density,motion,variance}=cur();
+ $("densityV").textContent=density;$("motionV").textContent=motion;$("varianceV").textContent=variance;
+ const pad=Math.round(46-density*3),gap=Math.round(20-density),trans=(motion/10*0.6).toFixed(2);
+ const cardBg=st.glass?"rgba(255,255,255,.45)":pal.bg;
+ const cards=pa.sections.slice(1,4).map((s,i)=>'<div class="pvCard" style="background:'+cardBg+';border:'+st.border+';border-radius:'+st.radius+'px;box-shadow:'+st.shadow+';backdrop-filter:'+(st.glass?"blur(10px)":"none")+'"><b style="color:'+pal.primary+'">0'+(i+1)+'</b><h3 style="margin:4px 0;font-family:'+fo.head+'">'+s+'</h3><p style="margin:0;opacity:.85">依「'+st.name+'」風格與產業規則組裝的區塊示範，間距隨 density 調整。</p></div>').join("");
+ const bars=[35,55,42,70,62,88,76].map((h,i)=>'<div class="bar" style="height:'+(h*(0.6+variance/12))+'%;background:'+(i%2?pal.secondary:pal.primary)+';transition:height '+trans+'s"></div>').join("");
+ $("preview").innerHTML=
+ '<div style="background:'+pal.bg+';color:'+pal.text+';font-family:'+fo.body+'">'+
+ '<div id="pvNav"><span style="font-family:'+fo.head+'">'+proj+'</span><span style="font-size:14px;opacity:.8">'+pa.sections.join(" · ")+'</span></div>'+
+ '<div id="pvHero" style="padding:'+pad+'px 28px;background:linear-gradient(135deg,'+pal.primary+'33,'+pal.secondary+'33)">'+
+ '<p style="letter-spacing:3px;font-size:12px;margin:0;color:'+pal.primary+'">'+ind.name.toUpperCase()+'</p>'+
+ '<h2 style="font-family:'+fo.head+'">'+ind.hero+'</h2><p style="opacity:.85">'+st.note+'。字體氛圍：'+fo.mood+'。</p>'+
+ '<button class="pvBtn" style="background:'+pal.cta+';color:#fff;border-radius:'+(st.radius===0?0:99)+'px;box-shadow:'+st.shadow+'">'+ind.cta+'</button> '+
+ '<button class="pvBtn" style="background:transparent;color:'+pal.text+';border:2px solid '+pal.primary+'">了解更多</button></div>'+
+ '<div class="pvCards" style="gap:'+gap+'px">'+cards+'</div>'+
+ '<div style="padding:0 22px"><b>數據區塊（圖表類型建議：'+CHARTS[density%CHARTS.length]+'）</b></div><div class="pvBars">'+bars+'</div>'+
+ '<div style="padding:16px 22px;border-top:1px solid '+pal.primary+'44;font-size:13px;opacity:.8">版型：'+pa.name+'｜轉換邏輯：'+pa.conv+'</div></div>';
+ $("dsOut").textContent=
+"TARGET: "+proj+" — RECOMMENDED DESIGN SYSTEM\n"+
+"產業："+ind.name+"\nPATTERN: "+pa.name+"\n  Conversion: "+pa.conv+"\n  Sections: "+pa.sections.join(" → ")+"\n"+
+"STYLE: "+st.name+"\n  Keywords: "+st.note+"\n  density="+density+" motion="+motion+" variance="+variance+"\n"+
+"COLORS:\n  Primary: "+pal.primary+"\n  Secondary: "+pal.secondary+"\n  CTA: "+pal.cta+"\n  Background: "+pal.bg+"\n  Text: "+pal.text+"\n  Notes: "+pal.note+"\n"+
+"TYPOGRAPHY: "+fo.name+"\n  Mood: "+fo.mood+"\n"+
+"KEY EFFECTS: 轉場 "+trans+"s、圓角 "+st.radius+"px、陰影 "+st.shadow+"\n"+
+"AVOID（反模式）: "+st.avoid;
+ const sw=[["Primary",pal.primary],["Secondary",pal.secondary],["CTA",pal.cta],["Background",pal.bg],["Text",pal.text]];
+ $("swatches").innerHTML=sw.map(x=>'<div class="sw"><i style="background:'+x[1]+'"></i>'+x[0]+'<br>'+x[1]+'</div>').join("");
+ const c1=contrast(pal.text,pal.bg),c2=contrast("#FFFFFF",pal.cta);
+ $("contrast").innerHTML="文字／背景對比 <b>"+c1.toFixed(2)+":1</b> "+(c1>=4.5?"✅ 達 WCAG AA（4.5:1）":"⚠️ 未達 4.5:1，交付前需調整")+"；白字／CTA 按鈕 <b>"+c2.toFixed(2)+":1</b> "+(c2>=4.5?"✅":"⚠️ 未達 4.5:1");
+}
+function applyIndustry(){const ind=INDUSTRIES[+$("industry").value];$("style").value=ind.style;$("palette").value=ind.palette;$("font").value=ind.font;$("pattern").value=ind.pattern;render();}
+$("industry").addEventListener("change",applyIndustry);
+["style","palette","font","pattern","density","motion","variance","proj"].forEach(id=>$(id).addEventListener("input",render));
+$("randomBtn").onclick=()=>{$("style").value=Math.floor(Math.random()*STYLES.length);$("palette").value=Math.floor(Math.random()*PALETTES.length);$("font").value=Math.floor(Math.random()*FONTS.length);$("pattern").value=Math.floor(Math.random()*PATTERNS.length);render();};
+function tokensCss(){const{pal,fo,st}=cur();return ":root{\n  --color-primary:"+pal.primary+";\n  --color-secondary:"+pal.secondary+";\n  --color-cta:"+pal.cta+";\n  --color-background:"+pal.bg+";\n  --color-text:"+pal.text+";\n  --font-heading:"+fo.head+";\n  --font-body:"+fo.body+";\n  --radius:"+st.radius+"px;\n}";}
+function tokensJson(){const{pal,fo,st,proj}=cur();return JSON.stringify({$schema:"https://design-tokens.github.io/community-group/format/",project:proj,color:{primary:{$value:pal.primary,$type:"color"},secondary:{$value:pal.secondary,$type:"color"},cta:{$value:pal.cta,$type:"color"},background:{$value:pal.bg,$type:"color"},text:{$value:pal.text,$type:"color"}},font:{heading:{$value:fo.head,$type:"fontFamily"},body:{$value:fo.body,$type:"fontFamily"}},radius:{$value:st.radius+"px",$type:"dimension"}},null,2);}
+function masterMd(){const{ind,st,pal,fo,pa,proj}=cur();return "# "+proj+" — Design System (MASTER)\n\n> 由展示站組裝，非原版輸出。\n\n- 產業："+ind.name+"\n- 版型："+pa.name+"（"+pa.sections.join(" → ")+"）\n- 風格："+st.name+" — "+st.note+"\n- 顏色：Primary "+pal.primary+" / Secondary "+pal.secondary+" / CTA "+pal.cta+" / BG "+pal.bg+" / Text "+pal.text+"\n- 字體："+fo.name+"（"+fo.mood+"）\n- 避免："+st.avoid+"\n\n## Tokens (CSS)\n\n```css\n"+tokensCss()+"\n```\n";}
+async function copyText(t,label){try{await navigator.clipboard.writeText(t);$("msg").textContent="已複製："+label;}catch(e){$("msg").textContent="複製失敗，請手動選取文字。";}}
+$("copyCss").onclick=()=>copyText(tokensCss(),"CSS tokens");
+$("copyJson").onclick=()=>copyText(tokensJson(),"JSON tokens（DTCG 格式概念）");
+$("copyMd").onclick=()=>copyText(masterMd(),"MASTER.md");
+$("dlMd").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([masterMd()],{type:"text/markdown"}));a.download="MASTER.md";a.click();};
+/* catalog search */
+const CATALOG=[];
+STYLES.forEach(s=>CATALOG.push({type:"風格 Style",name:s.name,desc:s.note+"；避免："+s.avoid,kw:s.kw}));
+PALETTES.forEach(p=>CATALOG.push({type:"配色 Palette",name:p.name,desc:p.note+" "+p.primary+" "+p.secondary+" "+p.cta,kw:p.note}));
+FONTS.forEach(f=>CATALOG.push({type:"字體 Typography",name:f.name,desc:f.mood,kw:f.mood}));
+UX.forEach(u=>CATALOG.push({type:"UX 準則",name:u[0]+"（"+u[1]+"）",desc:u[2],kw:u[0]+u[2]}));
+CHARTS.forEach(c=>CATALOG.push({type:"圖表 Chart",name:c,desc:"25 種圖表類型子集，依資料型態推薦",kw:c+" dashboard chart 圖表"}));
+STACKS.forEach(s=>CATALOG.push({type:"技術棧 Stack",name:s,desc:"stack 專屬 UI 指引（--stack 查詢）",kw:s}));
+PATTERNS.forEach(p=>CATALOG.push({type:"版型 Pattern",name:p.name,desc:p.conv+"；區塊："+p.sections.join(" → "),kw:p.name+p.conv}));
+function renderCat(){const q=$("catQ").value.trim().toLowerCase();
+ const hits=CATALOG.filter(x=>!q||(x.type+x.name+x.desc+x.kw).toLowerCase().includes(q));
+ $("catResults").innerHTML="<p class='sub'>共 "+hits.length+" 筆（子集目錄 "+CATALOG.length+" 筆；原版資料庫遠大於此）</p>"+
+ hits.slice(0,60).map(x=>'<div class="card" style="margin-bottom:8px"><span class="pill">'+x.type+'</span><b>'+x.name+'</b><div class="sub">'+x.desc+'</div></div>').join("");}
+$("catQ").addEventListener("input",renderCat);renderCat();
+/* checklist */
+const CHECKS=["不用 emoji 當圖示（用 SVG：Heroicons／Lucide）","所有可點擊元素有 cursor-pointer","互動時長依平台、元件與使用者偏好","淺色模式文字對比至少 4.5:1","鍵盤導航 focus 狀態可見","尊重 prefers-reduced-motion","文字、chips、badges 換行不裁切不斷標籤","響應式驗證 375 / 768 / 1024 / 1440px"];
+$("checklist").innerHTML=CHECKS.map((c,i)=>'<label class="chk"><input type="checkbox" class="chkBox" data-i="'+i+'">'+c+'</label>').join("");
+function checkScore(){const n=document.querySelectorAll(".chkBox:checked").length;$("checkScore").textContent="完成 "+n+" / "+CHECKS.length+(n===CHECKS.length?" — 全部通過，可交付 ✅":"");}
+document.querySelectorAll(".chkBox").forEach(b=>b.addEventListener("change",checkScore));checkScore();
+/* install builder */
+function renderInst(){const m=$("instMethod").value,ai=$("instAi").value,g=$("instGlobal").checked,d=$("instDry").checked;let out="";
+ if(m==="market")out="/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill\n/plugin install ui-ux-pro-max@ui-ux-pro-max-skill";
+ else if(m==="gh")out="gh skill install nextlevelbuilder/ui-ux-pro-max-skill .claude/skills/ui-ux-pro-max";
+ else if(m==="npx")out="npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max";
+ else out="npm install -g ui-ux-pro-max-cli\ncd /path/to/your/project\nuipro init --ai "+ai+(g?" --global":"")+(d?" --dry-run":"")+"\n# 其他：uipro versions / uipro update"+(g?" --global":"")+" / uipro uninstall --ai "+ai+(g?" --global":"");
+ $("instOut").textContent=out;}
+["instMethod","instAi","instGlobal","instDry"].forEach(id=>$(id).addEventListener("change",renderInst));renderInst();
+$("copyInst").onclick=()=>copyText($("instOut").textContent,"安裝指令");
+/* search.py builder */
+function renderSearch(){const q=$("sq").value||"beauty spa wellness",mode=$("smode").value,rtl=$("srtl").value;let cmd='python3 .claude/skills/ui-ux-pro-max/scripts/search.py "'+q+'"';
+ if(mode==="ds")cmd+=" --design-system -p \""+($("proj").value||"MyApp")+"\"";
+ else if(mode==="dsmd")cmd+=" --design-system -f markdown";
+ else if(mode==="tokens-css")cmd+=" --design-system --tokens css";
+ else if(mode==="tokens-dtcg")cmd+=" --design-system --tokens dtcg";
+ else if(mode==="persist")cmd+=" --design-system --persist -p \""+($("proj").value||"MyApp")+"\"";
+ else if(mode==="persist-preview")cmd+=" --design-system --persist --preview -p \""+($("proj").value||"MyApp")+"\"";
+ else if(mode==="stack")cmd+=" --stack "+$("sstack").value;
+ else cmd+=" --domain "+mode.replace("domain-","");
+ let warn="";
+ if(rtl){if(mode==="domain-style"||mode==="domain-product")cmd+=rtl;else warn="\n# ⚠️ 原版規則：--rtl 必須搭配 --domain style|product，與 --design-system/--stack 併用會被拒絕，已自動略過。";}
+ $("sOut").textContent=cmd+warn;}
+["sq","smode","sstack","srtl","proj"].forEach(id=>$(id).addEventListener("input",renderSearch));renderSearch();
+$("copySearch").onclick=()=>copyText($("sOut").textContent.split("\n")[0],"search.py 指令");
+/* coverage */
+const COV=[
+["Design System Generator（5 路平行搜尋＋推理引擎）","subset","產業推薦＋自由組裝即時預覽；非原版 BM25／194 規則全集"],
+["80 可搜尋風格（51 active／29 supplemental／9 deprecated）","subset","16 種風格可選並真實改變預覽（圓角／陰影／玻璃／深色）"],
+["194 產品配色（與產品類型 1:1）","subset","12 組配色，含原版 Serenity Spa 範例色票"],
+["74 字體配對","subset","10 組配對即時套用到預覽標題／內文"],
+["34 落地頁版型","subset","8 種版型，區塊結構與轉換邏輯照 README 概念"],
+["141 UX 準則／反模式／無障礙","subset","12 條重點準則可搜尋；交付檢查清單完整 8 項可勾選"],
+["25 圖表類型","subset","12 種列入目錄，預覽含長條圖區塊"],
+["22 技術棧指引","subset","22 棧全列入目錄與 --stack 指令組裝；指引內文未重現"],
+["105 圖示／20 GSAP 預設（SKILL.md 描述）","mock","僅在準則中提及圖示規範，未做圖示庫／動畫預設庫"],
+["安裝：Marketplace／gh skill／CLI／global／dry-run／uninstall","done","指令組裝器含 27 平台選項與複製"],
+["search.py：domain／stack／tokens css·dtcg／persist／preview／rtl","done","指令組裝器含原版 --rtl 限制檢查；本站另可直接產出 CSS/JSON tokens 與 MASTER.md 下載"],
+["Master + Overrides 持久化結構","mock","說明結構並可下載 MASTER.md；不寫入你的專案目錄"],
+["對比 4.5:1 檢查","done","WCAG 對比公式本地真算"],
+["Skill／Workflow 模式在 AI 助理內自動啟用並產碼","blocked","需原版技能裝進 Claude Code 等助理；本站不執行原版"],
+["Premium：品牌／Logo／CIP／AI 圖像資產／企業 token","blocked","付費版功能，README 僅簡介，未重現"],
+["目錄來源驗證（1,934 Google Fonts／Phosphor manifest／週更新）","mock","僅文字說明，未抓取或驗證上游目錄"]];
+$("coverage").innerHTML+=COV.map((c,i)=>"<tr><td>"+(i+1)+"</td><td>"+c[0]+"</td><td><span class='tag "+c[1]+"'>"+c[1]+"</span></td><td>"+c[2]+"</td></tr>").join("");
+applyIndustry();
+</script></body></html>
